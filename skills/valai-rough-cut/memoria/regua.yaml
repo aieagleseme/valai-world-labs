@@ -1,0 +1,62 @@
+# Valai World Rough Cut — Persistent Channel Style Ruler (TEMPLATE)
+# User answers are saved outside the plugin in $VALAI_LABS_DATA/valai-rough-cut/regua.yaml
+# so answered preferences are inherited by every new Valai World project.
+respondido_em: null
+
+saida:
+  pergunta: "Which output aspect ratio for Valai World?"
+  opcoes: ["vertical 9:16 (720x1280 @ 30fps + Tamil_Outro_9x16)", "horizontal 16:9 (1920x1080 @ 30fps + Tamil_Outro_16x9)", "both 9:16 and 16:9"]
+  padrao: "vertical 9:16 (720x1280 @ 30fps + Tamil_Outro_9x16)"
+  literal: null
+  valor: null             # V | H | ambas
+
+motion_fps:
+  pergunta: "Motion graphics drawing cadence?"
+  opcoes: ["12 fps tactile cadence inside 30 fps delivery (Valai World standard)", "24 fps smooth"]
+  padrao: "12 fps tactile cadence inside 30 fps delivery (Valai World standard)"
+  literal: null
+  valor: null
+
+densidade:
+  pergunta: "Visual motion & cutaway density (YouTube Zero-Repetition safety)?"
+  opcoes: ["high: 65-75% covered, visual change every <=3s (Recommended)", "moderate: key phrases + <8s memes", "light: titles and data only"]
+  padrao: "high: 65-75% covered, visual change every <=3s (Recommended)"
+  literal: null
+  valor: null
+
+prints_oficiais:
+  pergunta: "When a brand is explicitly discussed, show its official press-kit logo?"
+  opcoes: ["yes, official press-kit/Commons logo with credit", "no, clean typographic label only"]
+  padrao: "yes, official press-kit/Commons logo with credit"
+  literal: null
+  valor: null
+
+fim_de_cena:
+  pergunta: "Cutaway exit transition style?"
+  opcoes: ["varied flash / zoom / tear (never repeating consecutively)", "clean hard cut", "pilot both side-by-side"]
+  padrao: "varied flash / zoom / tear (never repeating consecutively)"
+  literal: null
+  valor: null
+
+estilo:
+  regras:
+    - id: E1
+      regra: "12 fps tactile graphic cadence inside 30 fps delivery, soft grain, minimal chromatic shift, textured real/PD assets"
+    - id: E2
+      regra: "Subtle paper boil (BOIL_SCALE <= 0.6): frame feels alive, never jittery"
+    - id: E3
+      regra: "Literal visual clarity: every graphic directly represents what is spoken in Tamil at that timestamp"
+    - id: E4
+      regra: "Named brands/people use licensed real editorial photos or press-kit logos — never AI-generated faces of real people"
+    - id: E5
+      regra: "Zero abstract filler: no empty circles, generic lightbulb icons, or meaningless clipart"
+    - id: E6
+      regra: "Human stories show real human presence (hands, figures, editorial photo) — never bare floating words"
+    - id: E7
+      regra: "On-screen Tamil/English text reserved for titles, names, and numbers; clear of top-right Valai World watermark"
+    - id: E8
+      regra: "Zero static slideshows (YouTube Zero-Repetition): active visual change every <=3.0s"
+    - id: E9
+      regra: "Episode-unique visuals & <8.0s copyright-safe memes: never recycle identical scene templates or repeat the same meme back-to-back"
+    - id: E10
+      regra: "Mandatory Valai World branding: top-right logo_watermark.png on main content ONLY + normalized Tamil outro appended + valai-audit PASS"

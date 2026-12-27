@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Initializes isolated Python virtualenvs for Valai World Labs in ~/.local/share/valai-world-labs.
+#   valai-setup [--collage] [--cutout] [--rebuild]
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; source "$ROOT/scripts/common.sh"
+REBUILD=0; COLLAGE=0; CUTOUT=0
+for a in "$@"; do
+  case "$a" in
+    --rebuild|--refazer) REBUILD=1 ;;
+    --collage|--colagem) COLLAGE=1 ;;
+    --cutout|--recorte)  CUTOUT=1; COLLAGE=1 ;;
+  esac
+done
+
+PY=""
+for c in python3.12 python3.11 python3.10 python3; do
+  p="$(command -v "$c" 2>/dev/null || true)"; [ -n "$p" ] || continue
+  if "$p" -c 'import sys; sys.exit(0 if (3,10) <= sys.version_info[:2] <= (3,12) else 1)' >/dev/null 2>&1; then
+    PY="$p"; break
+  fi
+done
+[ -n "$PY" ] || { echo "Python 3.10-3.12 required (brew install python@3.12)." >&2; exit 1; }
+
+mkdir -p "$VALAI_LABS_DATA"
+[ "$REBUILD" = 1 ] && rm -rf "$VALAI_LABS_DATA/venv-shorts" "$VALAI_LABS_DATA/venv-motion" "$VALAI_LABS_DATA/venv-collage"
+
+if [ ! -x "$CV_PY" ]; then
+  "$PY" -m venv "$VALAI_LABS_DATA/venv-shorts"
+  "$CV_PY" -m pip install -q --upgrade pip
+  "$CV_PY" -m pip install -q -r "$CV_SKILL/requirements.txt" faster-whisper edge-tts
+  "$CV_PY" -m pip install -q -r "$DI_SKILL/requirements.txt"
+fi
+if [ ! -x "$MV_PY" ]; then
+  "$PY" -m venv "$VALAI_LABS_DATA/venv-motion"
+  "$MV_PY" -m pip install -q --upgrade pip
+  "$MV_PY" -m pip install -q -r "$MV_SKILL/requirements.txt" edge-tts
+fi
+if [ "$COLLAGE" = 1 ] && [ ! -x "$CL_PY" ]; then
+  "$PY" -m venv "$VALAI_LABS_DATA/venv-collage"
+  "$CL_PY" -m pip install -q --upgrade pip
+  "$CL_PY" -m pip install -q -r "$ROOT/motor/colagem/requirements.txt" edge-tts
+  [ "$CUTOUT" = 1 ] && "$CL_PY" -m pip install -q -r "$ROOT/motor/colagem/requirements-recorte.txt"
+fi
+if [ ! -d "$MOTION_VOX/biblioteca" ]; then
+  mkdir -p "$MOTION_VOX"
+  cp -R "$MV_SKILL/biblioteca" "$MOTION_VOX/biblioteca"
+fi
+exec "$ROOT/bin/valai-verify"

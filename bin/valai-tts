@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; source "$ROOT/scripts/common.sh"
+PYBIN="$(any_python || true)"; [ -n "$PYBIN" ] || { echo "Python 3 required." >&2; exit 3; }
+exec "$PYBIN" "$ROOT/scripts/valai_tts.py" "$@"

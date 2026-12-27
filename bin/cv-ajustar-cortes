@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; source "$ROOT/scripts/common.sh"
+[ -x "$CV_PY" ] || needs_setup
+exec "$CV_PY" "$CV_SKILL/ferramentas/ajustar_cortes.py" "$@"

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Scaffolds a new Valai Motion project with clean tactile props, SIL OFL fonts, and templates.
+#   vw-new-project PROJECT/motion/01-slug [--force]
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; source "$ROOT/scripts/common.sh"
+DEST="${1:-.}"
+mkdir -p "$DEST"; cd "$DEST"
+if [ -e compose.py ] && [ "${2:-}" != "--force" ] && [ "${2:-}" != "--forcar" ]; then
+  echo "compose.py already exists in $(pwd). Pass --force to refresh engine files." >&2
+  exit 2
+fi
+mkdir -p 00_brief 05_motion 06_transitions 07_assets/raw 07_assets/cutout 07_assets/sfx 07_assets/memes          08_images/frames 09_plates 10_sequences 11_qa 12_master delivery
+cp "$MV_SKILL"/lib/*.py .
+rm -rf fontes && cp -R "$MV_SKILL/fontes" fontes
+cp "$MV_SKILL"/assets/*.png "$MV_SKILL"/assets/*.npy 07_assets/cutout/ 2>/dev/null || true
+mv -f 07_assets/cutout/BG_PAPER.png 07_assets/raw/ 2>/dev/null || true
+[ -e compose.py ] || cp "$MV_SKILL/lib/compose_template.py" compose.py
+[ -e render.py ] || cp "$MV_SKILL/lib/render_template.py" render.py
+echo "Valai Motion project ready in $(pwd)"
+echo "Remember: Trim memes < 8.0s via valai-meme, finalize with valai-brand, and verify with valai-audit."

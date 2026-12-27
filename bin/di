@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; source "$ROOT/scripts/common.sh"
+[ -x "$CV_PY" ] || needs_setup
+export VALAI_LABS_DATA EDITLABS_DATA CV_PY MV_PY
+export DI_ROOT="$DI_SKILL"
+add_pythonpath "$DI_SKILL/scripts"
+exec "$CV_PY" "$DI_SKILL/scripts/di.py" "$@"

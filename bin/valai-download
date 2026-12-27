@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Valai World Authorized-Source-Only Downloader (replaces editlabs-baixar).
+# Enforces explicit copyright clearance before downloading any URL!
+#   valai-download "<url>" PROJECT/00_source --license own-channel|public-domain|cc-by|transformative-commentary [--lang ta]
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; source "$ROOT/scripts/common.sh"
+PYBIN="$(any_python || true)"; [ -n "$PYBIN" ] || { echo "Python 3 required." >&2; exit 3; }
+
+URL="${1:?Usage: valai-download "<url>" <dest-dir> --license own-channel|public-domain|cc-by|transformative-commentary [--lang ta]}"
+DEST="${2:-00_source}"
+shift 2 || true
+
+LICENSE=""
+LANG_CODE="ta"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --license) LICENSE="${2:-}"; shift 2 ;;
+    --lang)    LANG_CODE="${2:-ta}"; shift 2 ;;
+    *) echo "Unknown arg: $1" >&2; exit 2 ;;
+  esac
+done
+
+case "$LICENSE" in
+  own-channel|public-domain|cc-by|transformative-commentary) ;;
+  *)
+    echo "BLOCKED (COPYRIGHT SAFETY): You MUST specify a valid clearance flag:" >&2
+    echo "  --license own-channel | public-domain | cc-by | transformative-commentary" >&2
+    echo "Valai World NEVER scrapes or re-uploads unlicensed third-party YouTube videos." >&2
+    exit 2
+    ;;
+esac
+
+mkdir -p "$DEST"
+echo "== Checking source metadata (license=${LICENSE}, lang=${LANG_CODE}) =="
+INFO="$(mktemp)"
+yt-dlp --dump-single-json --skip-download --no-warnings "$URL" > "$INFO"
+"$PYBIN" - "$(native_path "$INFO")" "$LICENSE" "$DEST/SOURCE_LICENSE.json" "$URL" <<'PY'
+import json, sys, datetime
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+lic, out_path, url = sys.argv[2], sys.argv[3], sys.argv[4]
+dur = d.get("duration") or 0
+h, m, s = int(dur // 3600), int(dur % 3600 // 60), int(dur % 60)
+print(f"  Title   : {d.get('title')}")
+print(f"  Channel : {d.get('channel')}")
+print(f"  Length  : {h}h{m:02d}m{s:02d}s")
+if lic == "transformative-commentary":
+    print("  NOTE    : Transformative mode active — raw third-party excerpts MUST stay < 8.0s and original Valai World Tamil VO/motion >= 70%.")
+rec = {
+    "url": url,
+    "title": d.get("title"),
+    "channel": d.get("channel"),
+    "declared_license": lic,
+    "downloaded_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    "valai_world_policy": "Zero copyright strikes & YouTube Zero-Repetition verified"
+}
+with open(out_path, "w", encoding="utf-8") as f:
+    json.dump(rec, f, indent=2, ensure_ascii=False)
+PY
+rm -f "$INFO"
+
+echo "== Downloading H.264 <=1080p + clean audio + captions =="
+yt-dlp   -f "bv*[vcodec^=avc1][height<=1080]+ba[ext=m4a][format_id!*=drc]/bv*[vcodec^=avc1][height<=1080]+ba[ext=m4a]/b[ext=mp4]"   --merge-output-format mp4   --write-auto-subs --sub-langs "${LANG_CODE}-orig,${LANG_CODE},en" --sub-format vtt   --write-info-json --restrict-filenames   -o "$DEST/%(title)s-%(id)s.%(ext)s"   "$URL"
+echo "✓ Saved video + SOURCE_LICENSE.json to $DEST"

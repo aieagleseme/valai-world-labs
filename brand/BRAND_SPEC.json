@@ -1,0 +1,138 @@
+{
+  "channel_name": "Valai World",
+  "plugin_name": "valai-world-labs",
+  "version": "1.0.0",
+  "default_language": "ta-IN",
+  "tts": {
+    "engine": "edge-tts",
+    "default_voice_male": "ta-IN-ValluvarNeural",
+    "default_voice_female": "ta-IN-PallaviNeural",
+    "sample_rate_hz": 48000,
+    "voice_lufs": -16.0,
+    "master_lufs": -14.0,
+    "true_peak_dbtp": -1.2,
+    "broadcast_eq_filter": "highpass=f=80,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=120:makeup=2"
+  },
+  "video_defaults": {
+    "vertical_9x16": {
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "libx264",
+      "crf": 17,
+      "pix_fmt": "yuv420p",
+      "movflags": "+faststart",
+      "safe_zone": {
+        "left": 54,
+        "right": 640,
+        "top": 175,
+        "bottom": 960
+      }
+    },
+    "vertical_9x16_1080p": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "codec": "libx264",
+      "crf": 17,
+      "pix_fmt": "yuv420p",
+      "movflags": "+faststart",
+      "safe_zone": {
+        "left": 80,
+        "right": 960,
+        "top": 260,
+        "bottom": 1440
+      }
+    },
+    "horizontal_16x9": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "codec": "libx264",
+      "crf": 17,
+      "pix_fmt": "yuv420p",
+      "movflags": "+faststart",
+      "safe_zone": {
+        "left": 96,
+        "right": 1824,
+        "top": 64,
+        "bottom": 980
+      }
+    }
+  },
+  "watermark": {
+    "file": "brand/logo_watermark.png",
+    "full_logo": "brand/logo.png",
+    "apply_to_main_content": true,
+    "apply_to_outro": false,
+    "opacity": 0.88,
+    "drop_shadow": {
+      "enabled": true,
+      "offset_x": 2,
+      "offset_y": 2,
+      "alpha": 0.45
+    },
+    "placement": {
+      "720x1280": { "width": 150, "margin_right": 24, "margin_top": 28 },
+      "1080x1920": { "width": 225, "margin_right": 36, "margin_top": 42 },
+      "1920x1080": { "width": 196, "margin_right": 36, "margin_top": 32 }
+    }
+  },
+  "outro": {
+    "mandatory": true,
+    "vertical_9x16": "brand/Tamil_Outro_9x16.mp4",
+    "horizontal_16x9": "brand/Tamil_Outro_16x9.mp4",
+    "audio_crossfade_sec": 0.30,
+    "normalize_fps": 30,
+    "normalize_audio_hz": 48000,
+    "normalize_lufs": -14.0
+  },
+  "memes": {
+    "library_dir": "/Users/apple/Documents/Antigravity/memes",
+    "catalog_file": "/Users/apple/Documents/Antigravity/memes/MEMES_CATALOG.md",
+    "target_min_sec": 2.5,
+    "target_max_sec": 7.5,
+    "hard_ceiling_sec": 7.9,
+    "forbidden_gte_sec": 8.0,
+    "crop_screen_hud": true,
+    "loudness_lufs": -14.0
+  },
+  "youtube_compliance": {
+    "zero_repetition_required": true,
+    "max_static_seconds": 3.0,
+    "max_consecutive_same_meme": 0,
+    "min_original_narration_ratio": 0.70,
+    "allowed_licenses": [
+      "Valai World Original",
+      "CC0",
+      "Public Domain",
+      "Flickr Commons (No known copyright restrictions)",
+      "SIL OFL 1.1",
+      "Apache-2.0",
+      "MIT",
+      "CC BY 4.0 (with mandatory description attribution)",
+      "YouTube Audio Library (Royalty-Free)",
+      "Synthesized Procedural Audio",
+      "AI-Generated Original (disclosed when realistic)"
+    ],
+    "banned_licenses": [
+      "CC BY-NC",
+      "CC BY-NC-SA",
+      "CC BY-NC-ND",
+      "All Rights Reserved",
+      "Unlicensed Commercial Music",
+      "Unlicensed Third-Party YouTube Re-upload",
+      "Unattributed Stock / Watermarked Footage"
+    ],
+    "warning_licenses": [
+      "CC BY-SA 4.0",
+      "CC BY-SA 3.0",
+      "CC BY-SA 2.1 JP"
+    ]
+  },
+  "tamil_fonts": [
+    "/System/Library/Fonts/Supplemental/Tamil Sangam MN.ttc",
+    "/System/Library/Fonts/Supplemental/Tamil MN.ttc",
+    "/System/Library/Fonts/Supplemental/InaiMathi-MN.ttc"
+  ]
+}

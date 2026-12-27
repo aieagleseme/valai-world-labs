@@ -1,0 +1,46 @@
+{
+  "schema": "valai-world-palettes/1",
+  "note": "Rotate palettes across consecutive Valai World episodes to keep the channel visually fresh and compliant with YouTube Zero-Repetition rules.",
+  "palettes": [
+    {
+      "id": "valai-editorial-crimson",
+      "best_for": "Science, mystery, bold reveals, myth-vs-fact",
+      "paper_bg": "#DEDBCB",
+      "dark_bg": "#1F2023",
+      "ink_dark": "#1D1D1F",
+      "ink_light": "#F4F1EA",
+      "accent_primary": "#D93829",
+      "accent_secondary": "#2B2D30"
+    },
+    {
+      "id": "valai-tech-cobalt",
+      "best_for": "AI, tech, finance, engineering, coding explainers",
+      "paper_bg": "#E7E9EC",
+      "dark_bg": "#141821",
+      "ink_dark": "#151922",
+      "ink_light": "#F3F6FA",
+      "accent_primary": "#2563EB",
+      "accent_secondary": "#F59E0B"
+    },
+    {
+      "id": "valai-heritage-ochre",
+      "best_for": "Tamil history, archaeology, biography, archival documentaries",
+      "paper_bg": "#E6DBC6",
+      "dark_bg": "#211C17",
+      "ink_dark": "#261E16",
+      "ink_light": "#F7F0E2",
+      "accent_primary": "#C2410C",
+      "accent_secondary": "#0F766E"
+    },
+    {
+      "id": "valai-xray-emerald",
+      "best_for": "Biology, Earth/space, layered 3D cutaway explainers",
+      "paper_bg": "#E3E6DF",
+      "dark_bg": "#151E1B",
+      "ink_dark": "#17201C",
+      "ink_light": "#EEF5F1",
+      "accent_primary": "#059669",
+      "accent_secondary": "#E11D48"
+    }
+  ]
+}

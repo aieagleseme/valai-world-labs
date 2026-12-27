@@ -1,0 +1,23 @@
+platform: youtube-shorts
+channel: Valai World
+duration:
+  min_seconds: 15
+  ideal_min_seconds: 28
+  ideal_max_seconds: 54
+  max_seconds: 59
+  note: "Reserve 6.0s for mandatory Tamil_Outro_9x16.mp4 so total branded Short stays cleanly under 60s when targeting classic <60s Shorts feed."
+render:
+  width: 720
+  height: 1280
+  fps: 30
+  crf: 17
+  loudness_lufs: -14
+  true_peak_db: -1.2
+captions:
+  font_name: "Tamil Sangam MN"
+  font_size: 42
+  safe_zone:
+    left_px: 54
+    right_px: 190
+    top_px: 175
+    bottom_px: 320

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Valai World Asset & Brand Inventory (replaces paullabs/edit-labs-ai GitHub downloader).
+# Zero CC BY-NC / third-party release dependencies.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; source "$ROOT/scripts/common.sh"
+
+echo "=== Valai World Official Brand Assets ($VALAI_BRAND_DIR) ==="
+ls -lh "$VALAI_BRAND_DIR"
+
+echo ""
+echo "=== Valai World Approved Meme Library ($VALAI_MEMES_DIR) ==="
+if [ -d "$VALAI_MEMES_DIR" ]; then
+  COUNT="$(find "$VALAI_MEMES_DIR" -maxdepth 1 -name '*.mp4' | wc -l | tr -d ' ')"
+  echo "  Total .mp4 memes : $COUNT (HARD RULE: ALWAYS trim strictly < 8.0s via valai-meme)"
+  [ -f "$VALAI_MEMES_DIR/MEMES_CATALOG.md" ] && echo "  Catalog          : $VALAI_MEMES_DIR/MEMES_CATALOG.md"
+else
+  echo "  WARNING: Meme directory not found at $VALAI_MEMES_DIR"
+fi
+
+echo ""
+echo "=== Bundled Commercial-Safe Assets ==="
+echo "  Fonts (SIL OFL 1.1)     : $MV_SKILL/fontes/ & $ARCHIVE_SKILL/motor/fontes/"
+echo "  Synthesized SFX (100%)  : $MV_SKILL/sfx/ & $ARCHIVE_SKILL/motor/kit/sfx/"
+echo "  Blank Tactile Props     : $MV_SKILL/assets/ & $MV_SKILL/biblioteca/png/"
+echo "  CC0 3D Skull            : $XRAY_SKILL/assets/3d/skull-cc0-cdmir/"
+echo "  Natural Earth PD Map    : $XRAY_SKILL/exemplos/dados/mapa/"

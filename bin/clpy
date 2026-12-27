@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; source "$ROOT/scripts/common.sh"
+[ -x "$CL_PY" ] || { echo "Collage venv missing. Run: valai-setup --collage" >&2; exit 3; }
+add_pythonpath "$VALAI_LABS_MOTOR"
+exec "$CL_PY" "$@"

@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Verifies Valai World Labs installation, brand assets, Tamil fonts, meme library, and core tools.
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; source "$ROOT/scripts/common.sh"
+ok() { printf "  ✓ %s\n" "$*"; }; warn() { printf "  ! %s\n" "$*"; }; bad() { printf "  ✗ %s\n" "$*"; }
+ST=0
+
+echo "=== Valai World Labs Verification ==="
+echo "1. System Tools"
+for c in ffmpeg ffprobe python3; do
+  if command -v "$c" >/dev/null 2>&1; then ok "$c"; else bad "$c missing"; ST=1; fi
+done
+for c in edge-tts yt-dlp deno; do
+  if command -v "$c" >/dev/null 2>&1; then ok "$c"; else warn "$c not in PATH (optional for some skills)"; fi
+done
+
+echo "2. Official Valai World Brand Assets"
+for f in logo.png logo_watermark.png Tamil_Outro_9x16.mp4 Tamil_Outro_16x9.mp4 BRAND_SPEC.json; do
+  if [ -f "$VALAI_BRAND_DIR/$f" ]; then ok "brand/$f"; else bad "brand/$f MISSING"; ST=1; fi
+done
+
+echo "3. Approved Meme Library (< 8.0s Rule)"
+if [ -d "$VALAI_MEMES_DIR" ]; then
+  CNT="$(find "$VALAI_MEMES_DIR" -maxdepth 1 -name '*.mp4' | wc -l | tr -d ' ')"
+  ok "$VALAI_MEMES_DIR ($CNT clips)"
+else
+  warn "Meme library not found at $VALAI_MEMES_DIR"
+fi
+
+echo "4. Tamil Fonts (macOS)"
+if [ -f "/System/Library/Fonts/Supplemental/Tamil Sangam MN.ttc" ]; then
+  ok "Tamil Sangam MN.ttc"
+else
+  warn "Tamil Sangam MN.ttc not found (ensure a Tamil Unicode font is installed)"
+fi
+
+echo "5. Isolated Python Venvs ($VALAI_LABS_DATA)"
+[ -x "$CV_PY" ] && ok "venv-shorts ready" || warn "venv-shorts not created yet (run bin/valai-setup when needed)"
+[ -x "$MV_PY" ] && ok "venv-motion ready" || warn "venv-motion not created yet (run bin/valai-setup when needed)"
+[ -x "$CL_PY" ] && ok "venv-collage ready" || warn "venv-collage not created yet (run bin/valai-setup --collage when needed)"
+
+echo "6. Compliance History Log"
+[ -f "$VALAI_HISTORY_LOG" ] && ok "history/episodes_log.json" || { bad "history/episodes_log.json missing"; ST=1; }
+
+[ $ST = 0 ] && echo "Valai World Labs: READY." || echo "Valai World Labs: check errors above."
+exit $ST

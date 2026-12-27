@@ -1,0 +1,6 @@
+{
+  "schema": "valai-world-episodes-log/1",
+  "channel": "Valai World",
+  "purpose": "Tracks episode hooks, script hashes, visual style sequences, and meme clips across Valai World uploads to enforce YouTube Zero-Repetition / Anti-Reused-Content policy.",
+  "episodes": []
+}
